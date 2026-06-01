@@ -1,0 +1,48 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Recruiter" as Recruiter
+actor "Hiring Manager" as Manager
+actor "Candidato" as Candidate
+actor "Portal de empleo" as JobBoard
+
+rectangle "LTI - ATS Inteligente" {
+
+  usecase "Crear vacante" as UC1
+  usecase "Definir requisitos\ndel puesto" as UC2
+  usecase "Publicar oferta" as UC3
+  usecase "Recibir candidatura" as UC4
+  usecase "Registrar candidato" as UC5
+  usecase "Parsear CV" as UC6
+  usecase "Clasificar candidato\nen pipeline" as UC7
+  usecase "Buscar y filtrar\ncandidatos" as UC8
+  usecase "Priorizar candidatos\ncon IA explicable" as UC9
+  usecase "Consultar estado\nde candidatura" as UC10
+}
+
+Recruiter --> UC1
+Recruiter --> UC3
+Recruiter --> UC7
+Recruiter --> UC8
+Recruiter --> UC9
+
+Manager --> UC2
+Manager --> UC8
+Manager --> UC9
+
+Candidate --> UC4
+Candidate --> UC10
+
+JobBoard --> UC3
+JobBoard --> UC4
+
+UC1 .> UC2 : <<include>>
+UC3 .> UC1 : <<include>>
+UC4 .> UC5 : <<include>>
+UC5 .> UC6 : <<include>>
+UC5 .> UC7 : <<include>>
+UC8 .> UC6 : <<include>>
+UC9 .> UC8 : <<extend>>
+
+@enduml

@@ -1,0 +1,59 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Recruiter" as Recruiter
+actor "Hiring Manager" as Manager
+actor "Entrevistador" as Interviewer
+actor "Candidato" as Candidate
+actor "Calendario externo" as Calendar
+actor "Herramienta de videollamada" as VideoTool
+
+rectangle "LTI - Módulo de Evaluación" {
+
+  usecase "Seleccionar candidato\npara entrevista" as UC1
+  usecase "Programar entrevista" as UC2
+  usecase "Enviar invitación" as UC3
+  usecase "Confirmar asistencia" as UC4
+  usecase "Realizar entrevista" as UC5
+  usecase "Completar scorecard" as UC6
+  usecase "Añadir feedback" as UC7
+  usecase "Comparar candidatos\nfinalistas" as UC8
+  usecase "Tomar decisión" as UC9
+  usecase "Descartar candidato" as UC10
+  usecase "Avanzar candidato\na siguiente fase" as UC11
+}
+
+Recruiter --> UC1
+Recruiter --> UC2
+Recruiter --> UC8
+Recruiter --> UC9
+Recruiter --> UC10
+Recruiter --> UC11
+
+Manager --> UC1
+Manager --> UC6
+Manager --> UC7
+Manager --> UC8
+Manager --> UC9
+
+Interviewer --> UC5
+Interviewer --> UC6
+Interviewer --> UC7
+
+Candidate --> UC4
+Candidate --> UC5
+
+Calendar --> UC2
+VideoTool --> UC3
+
+UC2 .> UC3 : <<include>>
+UC3 .> UC4 : <<include>>
+UC5 .> UC6 : <<include>>
+UC6 .> UC7 : <<include>>
+UC8 .> UC6 : <<include>>
+UC9 .> UC8 : <<include>>
+UC10 .> UC9 : <<extend>>
+UC11 .> UC9 : <<extend>>
+
+@enduml

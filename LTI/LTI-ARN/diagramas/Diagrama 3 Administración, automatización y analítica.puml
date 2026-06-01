@@ -1,0 +1,58 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Administrador RR. HH." as Admin
+actor "Recruiter" as Recruiter
+actor "Dirección" as Executive
+actor "Sistema HRIS" as HRIS
+actor "Email / Slack / Teams" as Comms
+actor "Sistema de onboarding" as Onboarding
+
+rectangle "LTI - Administración y Analítica" {
+
+  usecase "Configurar usuarios\ny permisos" as UC1
+  usecase "Configurar etapas\ndel pipeline" as UC2
+  usecase "Crear plantillas\nde comunicación" as UC3
+  usecase "Configurar automatizaciones" as UC4
+  usecase "Enviar comunicaciones\na candidatos" as UC5
+  usecase "Generar reportes\nde selección" as UC6
+  usecase "Consultar dashboard\noperativo" as UC7
+  usecase "Medir time-to-hire" as UC8
+  usecase "Medir conversión\npor etapa" as UC9
+  usecase "Analizar fuentes\nde candidatos" as UC10
+  usecase "Exportar candidato\ncontratado" as UC11
+  usecase "Integrar con HRIS" as UC12
+  usecase "Iniciar onboarding" as UC13
+}
+
+Admin --> UC1
+Admin --> UC2
+Admin --> UC3
+Admin --> UC4
+Admin --> UC12
+
+Recruiter --> UC3
+Recruiter --> UC4
+Recruiter --> UC5
+Recruiter --> UC7
+Recruiter --> UC11
+
+Executive --> UC6
+Executive --> UC7
+Executive --> UC8
+Executive --> UC9
+Executive --> UC10
+
+Comms --> UC5
+HRIS --> UC12
+Onboarding --> UC13
+
+UC4 .> UC5 : <<include>>
+UC6 .> UC8 : <<include>>
+UC6 .> UC9 : <<include>>
+UC6 .> UC10 : <<include>>
+UC11 .> UC12 : <<include>>
+UC11 .> UC13 : <<extend>>
+
+@enduml
